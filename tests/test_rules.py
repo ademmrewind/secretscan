@@ -138,6 +138,8 @@ def test_redaction_never_reveals_the_middle():
         ".login-password-toggle:focus-visible {",
         "apikey: panel?.api_key,",
         'headers = {"secret": "X-Hub-Signature-Header"}',
+        "sudo: deploy : TTY=pts/1 ; PWD=/home/deploy ; USER=root ; COMMAND=/bin/ls",
+        "private_key_file: ~/.ssh/id_ed25519_work",
     ],
 )
 def test_ignores_code_that_mentions_secrets(line):

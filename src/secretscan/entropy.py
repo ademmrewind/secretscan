@@ -48,6 +48,8 @@ _CODE_CHARS = re.compile(r"[(){}\[\]]")
 # Python entry points and dotted module paths such as ``pkg.cli:main``.
 _MODULE_PATH = re.compile(r"^[a-z_][\w]*(?:\.[\w]+)+(?::[\w.]+)?$")
 PLAIN_NAME = re.compile(r"^[A-Za-z_]+$")
+# File system paths (``PWD=/home/deploy`` in sudo logs, ``key_file: ~/.ssh/id``).
+_PATH = re.compile(r"^(?:~?/|\.{1,2}/|[A-Za-z]:\\)[\w.\-/\\]*$")
 # Word-only slugs such as ``new-password`` or ``X-Hub-Signature``: HTML
 # attributes, header names and CSS selectors, not credentials.
 _SLUG = re.compile(r"^[A-Za-z]+(?:[-_][A-Za-z]+)+$")
@@ -64,6 +66,8 @@ def looks_like_placeholder(value: str) -> bool:
     if _CODE_CHARS.search(value) or _MODULE_PATH.match(value) or _SLUG.match(value):
         return True
     if "?." in value or "!." in value:
+        return True
+    if _PATH.match(value):
         return True
     # Attribute access such as ``self.password`` or ``request.form.get()``.
     if _IDENTIFIER.match(value):
