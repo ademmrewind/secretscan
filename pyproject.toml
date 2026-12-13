@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "secretscan"
+version = "0.1.0"
+description = "Find leaked passwords, API keys and private keys in your code and git history before they reach GitHub."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Adem" }]
+keywords = ["security", "secrets", "secret-scanning", "git", "pre-commit", "devsecops", "sarif"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+secretscan = "secretscan.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/ademmrewind/secretscan"
+Issues = "https://github.com/ademmrewind/secretscan/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/secretscan"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]

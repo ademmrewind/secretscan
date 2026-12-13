@@ -1,0 +1,7 @@
+- id: secretscan
+  name: secretscan
+  description: Block commits that add passwords, API keys or private keys.
+  entry: secretscan staged
+  language: python
+  pass_filenames: false
+  always_run: true
